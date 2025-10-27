@@ -6,6 +6,8 @@ import Chat from "@/pages/Chat";
 import Forum from "@/pages/Forum";
 import Reports from "@/pages/Reports";
 import UnionStructure from "@/pages/UnionStructure";
+import Members from "@/pages/Members";
+import Profile from "@/pages/Profile";
 import { Route, Switch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
@@ -18,6 +20,8 @@ function Router() {
       <Route path={"/forum"} component={Forum} />
       <Route path={"/reports"} component={Reports} />
       <Route path={"/union"} component={UnionStructure} />
+      <Route path={"/members"} component={Members} />
+      <Route path={"/profile"} component={Profile} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}
       <Route component={NotFound} />
