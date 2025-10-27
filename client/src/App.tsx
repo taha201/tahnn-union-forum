@@ -8,6 +8,7 @@ import Reports from "@/pages/Reports";
 import UnionStructure from "@/pages/UnionStructure";
 import Members from "@/pages/Members";
 import Profile from "@/pages/Profile";
+import CodeShowcase from "@/pages/CodeShowcase";
 import { Route, Switch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
@@ -22,6 +23,7 @@ function Router() {
       <Route path={"/union"} component={UnionStructure} />
       <Route path={"/members"} component={Members} />
       <Route path={"/profile"} component={Profile} />
+      <Route path={"/code"} component={CodeShowcase} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}
       <Route component={NotFound} />

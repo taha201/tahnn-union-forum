@@ -223,6 +223,22 @@ export default function Home() {
                     </Card>
                   </a>
                 </Link>
+
+                {/* Code Showcase Card */}
+                <Link href="/code">
+                  <a className="block">
+                    <Card className="border-2 border-slate-700 bg-slate-950 p-8 hover:border-red-600 hover:shadow-lg transition-all cursor-pointer h-full">
+                      <div className="text-5xl mb-4">💻</div>
+                      <h3 className="text-2xl font-bold text-red-500 mb-3">عرض الكود</h3>
+                      <p className="text-slate-400 mb-6">
+                        استعرض كود المشروع مع تلوين وبحث متقدم
+                      </p>
+                      <Button className="w-full bg-red-600 hover:bg-red-700">
+                        عرض الكود
+                      </Button>
+                    </Card>
+                  </a>
+                </Link>
               </div>
             </div>
           </section>
