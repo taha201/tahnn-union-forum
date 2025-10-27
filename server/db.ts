@@ -4,7 +4,7 @@ import {
   InsertUser, users, 
   forumTopics, forumReplies, forumCategories,
   chatMessages, chatRooms,
-  reports, alliances, unionStructure
+  reports, alliances, unionStructure, mediaFiles
 } from "../drizzle/schema";
 import { ENV } from './_core/env';
 
@@ -197,5 +197,40 @@ export async function getAlliances() {
   return await db.select().from(alliances)
     .where(eq(alliances.status, 'active'))
     .orderBy(alliances.name);
+}
+
+
+// Media files queries
+export async function getMediaByTopicId(topicId: number) {
+  const db = await getDb();
+  if (!db) return [];
+  return await db.select().from(mediaFiles)
+    .where(eq(mediaFiles.topicId, topicId))
+    .orderBy(desc(mediaFiles.createdAt));
+}
+
+export async function getMediaByReplyId(replyId: number) {
+  const db = await getDb();
+  if (!db) return [];
+  return await db.select().from(mediaFiles)
+    .where(eq(mediaFiles.replyId, replyId))
+    .orderBy(desc(mediaFiles.createdAt));
+}
+
+export async function addMediaFile(data: {
+  topicId?: number;
+  replyId?: number;
+  uploadedBy: number;
+  fileName: string;
+  fileUrl: string;
+  fileKey: string;
+  mimeType?: string;
+  fileSize?: number;
+  mediaType: 'image' | 'video' | 'document';
+}) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  return await db.insert(mediaFiles).values(data);
 }
 

@@ -181,3 +181,24 @@ export const unionStructure = mysqlTable("unionStructure", {
 export type UnionStructure = typeof unionStructure.$inferSelect;
 export type InsertUnionStructure = typeof unionStructure.$inferInsert;
 
+
+/**
+ * Media files (images and videos) uploaded in forum topics and replies
+ */
+export const mediaFiles = mysqlTable("mediaFiles", {
+  id: int("id").autoincrement().primaryKey(),
+  topicId: int("topicId"),
+  replyId: int("replyId"),
+  uploadedBy: int("uploadedBy").notNull(),
+  fileName: varchar("fileName", { length: 255 }).notNull(),
+  fileUrl: varchar("fileUrl", { length: 500 }).notNull(),
+  fileKey: varchar("fileKey", { length: 500 }).notNull(),
+  mimeType: varchar("mimeType", { length: 100 }),
+  fileSize: int("fileSize"),
+  mediaType: mysqlEnum("mediaType", ["image", "video", "document"]).default("image").notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+export type MediaFile = typeof mediaFiles.$inferSelect;
+export type InsertMediaFile = typeof mediaFiles.$inferInsert;
+

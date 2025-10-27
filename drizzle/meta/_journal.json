@@ -15,6 +15,13 @@
       "when": 1761581101340,
       "tag": "0001_brainy_fenris",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "5",
+      "when": 1761581579964,
+      "tag": "0002_harsh_crusher_hogan",
+      "breakpoints": true
     }
   ]
 }

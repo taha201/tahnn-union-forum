@@ -6,6 +6,8 @@ import { Loader2, MessageSquare, Plus } from "lucide-react";
 import { trpc } from "@/lib/trpc";
 import { useState } from "react";
 import { getLoginUrl } from "@/const";
+import MediaUploader from "@/components/MediaUploader";
+import MediaGallery from "@/components/MediaGallery";
 
 export default function Forum() {
   const { user, isAuthenticated } = useAuth();
@@ -153,6 +155,11 @@ export default function Forum() {
                     <div className="prose prose-invert max-w-none mb-6">
                       <p className="text-slate-300">{currentTopic.content}</p>
                     </div>
+
+                    {/* Media Gallery */}
+                    <div className="mt-6 pt-6 border-t border-slate-700">
+                      <MediaGallery topicId={selectedTopicId || undefined} />
+                    </div>
                   </Card>
                 )}
 
@@ -187,6 +194,11 @@ export default function Forum() {
                     className="w-full bg-slate-800 border border-slate-700 rounded p-3 text-slate-100 placeholder-slate-500 mb-4"
                     rows={4}
                   />
+                  
+                  {/* Media Uploader */}
+                  <div className="mb-4">
+                    <MediaUploader replyId={selectedTopicId || undefined} />
+                  </div>
                   <Button
                     onClick={handleCreateReply}
                     disabled={!replyContent.trim() || createReplyMutation.isPending}

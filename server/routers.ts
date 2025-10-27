@@ -3,8 +3,8 @@ import { getSessionCookieOptions } from "./_core/cookies";
 import { systemRouter } from "./_core/systemRouter";
 import { publicProcedure, protectedProcedure, router } from "./_core/trpc";
 import { z } from "zod";
-import { getDb, getUserByOpenId, getUserById, getForumCategories, getForumTopics, getForumTopicById, getForumReplies, getChatRooms, getChatRoomById, getChatMessages, getReports, getReportById, getUnionMembers, getAlliances, getAllUsers } from "./db";
-import { forumTopics, forumReplies, forumCategories, chatMessages, reports, unionStructure, alliances, users } from "../drizzle/schema";
+import { getDb, getUserByOpenId, getUserById, getForumCategories, getForumTopics, getForumTopicById, getForumReplies, getChatRooms, getChatRoomById, getChatMessages, getReports, getReportById, getUnionMembers, getAlliances, getAllUsers, getMediaByTopicId, getMediaByReplyId, addMediaFile } from "./db";
+import { forumTopics, forumReplies, forumCategories, chatMessages, reports, unionStructure, alliances, users, mediaFiles } from "../drizzle/schema";
 import { eq, desc } from "drizzle-orm";
 
 export const appRouter = router({
@@ -236,6 +236,46 @@ export const appRouter = router({
         await db.update(users).set(updateData).where(eq(users.id, ctx.user.id));
 
         return { success: true };
+      }),
+  }),
+
+  // Media procedures
+  media: router({
+    getByTopic: publicProcedure
+      .input(z.object({ topicId: z.number() }))
+      .query(async ({ input }) => {
+        return await getMediaByTopicId(input.topicId);
+      }),
+
+    getByReply: publicProcedure
+      .input(z.object({ replyId: z.number() }))
+      .query(async ({ input }) => {
+        return await getMediaByReplyId(input.replyId);
+      }),
+
+    upload: protectedProcedure
+      .input(z.object({
+        topicId: z.number().optional(),
+        replyId: z.number().optional(),
+        fileUrl: z.string().url(),
+        fileKey: z.string(),
+        fileName: z.string(),
+        mimeType: z.string().optional(),
+        fileSize: z.number().optional(),
+        mediaType: z.enum(["image", "video", "document"]),
+      }))
+      .mutation(async ({ input, ctx }) => {
+        return await addMediaFile({
+          topicId: input.topicId,
+          replyId: input.replyId,
+          uploadedBy: ctx.user.id,
+          fileUrl: input.fileUrl,
+          fileKey: input.fileKey,
+          fileName: input.fileName,
+          mimeType: input.mimeType,
+          fileSize: input.fileSize,
+          mediaType: input.mediaType,
+        });
       }),
   }),
 });
